@@ -399,9 +399,9 @@ function filt(){let n=0;PJ.forEach(p=>{const ls=$$('.stack li',p),ok=(cat==='all
   $$('.filters button').forEach(b=>b.classList.toggle('on',b.dataset.f===cat));
   $('#fs').textContent=(tech?n+(n===1?' proyecto con ':' proyectos con ')+tech:n+' proyectos');$('#fx').hidden=!(tech||cat!=='all')}
 $$('.filters button').forEach(b=>b.onclick=()=>{cat=b.dataset.f;filt()});
-$('#techs').onclick=e=>{const b=e.target.closest('button');if(b){tech=tech===b.dataset.t?'':b.dataset.t;filt()}};
+$('#techs').onclick=e=>{const b=e.target.closest('button');if(b){tech=tech===b.dataset.t?'':b.dataset.t;cat='all';filt()}};
 $$('.stack li').forEach(l=>{l.tabIndex=0;l.setAttribute('role','button');l.title='Ver proyectos con '+l.textContent;
-  const go=()=>{if(l.textContent==='Trabajo en equipo'){cat='equipo';tech=''}else{tech=l.textContent}filt();$('#techs').scrollIntoView({behavior:'smooth',block:'center'})};
+  const go=()=>{if(l.textContent==='Trabajo en equipo'){cat='equipo';tech=''}else{tech=l.textContent;cat='all'}filt();$('#techs').scrollIntoView({behavior:'smooth',block:'center'})};
   l.onclick=go;l.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
 $('#fx').onclick=()=>{cat='all';tech='';filt()};filt();
 /* galería */
@@ -420,6 +420,60 @@ $('#form').onsubmit=async e=>{e.preventDefault();const f=e.target,b=f.querySelec
     if(!r.ok)throw 0;f.reset();m.textContent='¡Mensaje enviado! Te respondo en un día hábil.';boom(innerWidth/2,innerHeight/2)}
   catch(_){m.innerHTML='No se pudo enviar. Escríbeme directo a <a href="mailto:fherfher73@gmail.com">fherfher73@gmail.com</a>.'}
   b.disabled=false;b.textContent='Enviar mensaje'};
+
+/* confeti */
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function boom(x,y){if(RM)return;const c=$('#cf'),g=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+  const col=[getComputedStyle(document.documentElement).getPropertyValue('--g').trim()||'#e5202f','#ffffff','#ff5a66','#f5f5f5','#e5202f'];
+  const P=Array.from({length:90},()=>({x,y,vx:(Math.random()-.5)*12,vy:Math.random()*-12-3,s:4+Math.random()*5,c:col[Math.random()*5|0],r:Math.random()*6}));let t=0;
+  (function f(){g.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.r+=.2;g.fillStyle=p.c;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);g.restore()});
+    if(++t<110)requestAnimationFrame(f);else g.clearRect(0,0,c.width,c.height)})()}
+$('#cvbtn').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();boom(r.left+r.width/2,r.top)});
+
+/* texto que se escribe solo */
+const roles=['Backend developer','APIs con JWT','Arquitectura limpia','Cazador de bugs'],ty=$('#typed');
+if(!RM){let ri=0,ci=roles[0].length,del=false;(function tick(){
+  if(del){ci--;if(ci<=0){del=false;ri=(ri+1)%roles.length}}else{ci++;if(ci>=roles[ri].length)del=true}
+  ty.textContent=roles[ri].slice(0,Math.max(ci,0));
+  setTimeout(tick,del&&ci>=roles[ri].length-1?1600:(del?45:85))})()}
+
+/* ¿qué te trae por aquí? */
+const wm={rec:['¡Genial! Aquí están mi stack y mi formación.','#habilidades'],cli:['Mira lo que ya construí.','#proyectos'],cur:['Entonces habla con mi terminal.','#terminal']};
+$$('.who button').forEach(b=>b.onclick=()=>{const [m,h]=wm[b.dataset.w];$('#whoMsg').textContent=m;const r=b.getBoundingClientRect();boom(r.left+40,r.top);setTimeout(()=>$(h).scrollIntoView({behavior:'smooth'}),700)});
+
+/* foto, color, progreso, contadores */
+const hx=$('#hex'),msgs=['¡Hola! 👋','Compilando…','Café al 87 %','Sin bugs (por ahora)','¡Contrátame! 😄'];let mi=0;
+const hit=e=>{if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;const r=hx.getBoundingClientRect();boom(r.left+r.width/2,r.top+r.height/2);mi=(mi+1)%msgs.length;$('#chipb').textContent=msgs[mi]};
+hx.onclick=hit;hx.onkeydown=hit;
+function setC(c,k){const r=document.documentElement.style;r.setProperty('--g',c);r.setProperty('--g-ink',k);$$('.swatches button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.c===c)));try{localStorage.setItem('c2',c+'|'+k)}catch(e){}}
+$$('.swatches button').forEach(b=>b.onclick=()=>setC(b.dataset.c,b.dataset.k));
+try{const v=(localStorage.getItem('c2')||'').split('|');if(v[1])setC(v[0],v[1])}catch(e){}
+addEventListener('scroll',()=>{const h=document.documentElement;$('#prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const nio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;nio.unobserve(e.target);const n=+e.target.dataset.n;if(RM){e.target.textContent=n;return}let v=0;const id=setInterval(()=>{e.target.textContent=++v;if(v>=n)clearInterval(id)},110)}));
+$$('.num').forEach(n=>nio.observe(n));
+
+/* terminal */
+const out=$('#out'),ti=$('#ti'),hist=[];let hp=0;
+function say(h,c){const p=document.createElement('p');if(c)p.className=c;p.innerHTML=h;out.appendChild(p);out.scrollTop=out.scrollHeight}
+const jokes=['¿Por qué los programadores confunden Halloween con Navidad? Porque OCT 31 = DEC 25.','Un SQL entra a un bar, se acerca a dos mesas y pregunta: ¿puedo unirme?','Funciona en mi máquina. Entonces enviaremos tu máquina.','Hay 10 tipos de personas: las que entienden binario y las que no.'];
+const CM={
+ help:()=>'Comandos: <b>sobre</b>, <b>habilidades</b>, <b>proyectos</b>, <b>contacto</b>, <b>cv</b>, <b>chiste</b>, <b>clear</b>.\nPista: prueba <b>sudo</b> y lo que quieras hacer conmigo.',
+ sobre:()=>'Soy <b>Fher Sebastián Reyes Mirabal</b>, estudiante del ITLA en mi <b>7.º y último cuatrimestre</b>. Hago backend con C#, .NET y Node.js.',
+ habilidades:()=>'<b>Backend:</b> C#, ASP.NET Core, EF Core, Node.js, Express\n<b>Datos:</b> SQL Server, MongoDB, MySQL\n<b>Calidad:</b> xUnit, Git, Docker, Nginx\n<b>Frontend:</b> HTML, CSS, JS, Bootstrap',
+ proyectos:()=>'Artemis Banking Pro · AppCenar y ApiCenar · MagicBook · SIGEBI · Medical Book · eVote360Pro · ImportCost Pro\nMira la sección <a href="#proyectos">Proyectos</a>.',
+ contacto:()=>'Correo: <a href="mailto:fherfher73@gmail.com">fherfher73@gmail.com</a>\nTeléfono: 809-323-0316\nGitHub: <a href="https://github.com/20242397" target="_blank" rel="noopener">github.com/20242397</a>',
+ cv:()=>'Descárgalo aquí: <a href="CV_Fher_Reyes_Mirabal.pdf" download>CV_Fher_Reyes_Mirabal.pdf</a>',
+ chiste:()=>jokes[Math.random()*jokes.length|0]
+};
+CM.about=CM.sobre;CM.skills=CM.habilidades;CM.projects=CM.proyectos;CM.contact=CM.contacto;CM.ayuda=CM.help;
+function run(raw){const c=raw.trim().toLowerCase();if(!c)return;say('$ '+raw.replace(/</g,'&lt;'),'u');hist.push(raw);hp=hist.length;
+  if(c==='clear'){out.innerHTML='';return}
+  if(c.startsWith('sudo')){if(c==='sudo hire fher'){boom(innerWidth/2,innerHeight/3);say('Permiso concedido. <b>¡Excelente decisión!</b> Escríbeme a <a href="mailto:fherfher73@gmail.com">fherfher73@gmail.com</a>')}else say('Casi. Intenta: <b>sudo hire fher</b>');return}
+  say(CM[c]?CM[c]():'Comando no encontrado: '+c.replace(/</g,'&lt;')+'. Escribe <b>help</b>.')}
+$('#tf').onsubmit=e=>{e.preventDefault();run(ti.value);ti.value=''};
+ti.onkeydown=e=>{if(e.key==='ArrowUp'&&hp>0){e.preventDefault();ti.value=hist[--hp]}else if(e.key==='ArrowDown'){e.preventDefault();ti.value=hp<hist.length-1?hist[++hp]:(hp=hist.length,'')}};
+$$('.cmds button').forEach(b=>b.onclick=()=>run(b.textContent));
+say('Bienvenido. Escribe <b>help</b> para ver qué puedo responder.');
 </script>
 </body>
 </html>
