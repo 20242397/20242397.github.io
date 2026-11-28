@@ -93,7 +93,8 @@ nav a{color:var(--ink);padding:6px 0;border-bottom:2px solid transparent}nav a:h
 .pj small{color:var(--g);font-weight:600;font-size:.8rem}
 .pj h3{font-size:1.3rem}.pj p{color:var(--mut);font-size:.92rem;flex:1}
 .stack{display:flex;flex-wrap:wrap;gap:6px}.stack li{font-size:.74rem;padding:3px 10px;background:var(--bg);border:1px solid var(--line);color:var(--mut)}
-.links{display:flex;gap:18px;font-size:.88rem;font-weight:600;padding-top:6px}.links a{color:var(--g);border-bottom:1px solid transparent}.links a:hover{border-color:var(--g)}
+.links{display:flex;gap:18px;font-size:.88rem;font-weight:600;padding-top:6px;align-items:center;flex-wrap:wrap}
+.links a.demo{background:var(--g);color:var(--g-ink);padding:8px 16px;border:0;transition:transform .15s}.links a.demo:hover{transform:translateY(-2px)}.links a{color:var(--g);border-bottom:1px solid transparent}.links a:hover{border-color:var(--g)}
 
 /* lightbox */
 dialog{margin:auto;background:#050505;color:var(--ink);border:1px solid var(--line);width:min(1100px,94vw);max-height:92vh;padding:0}
@@ -276,7 +277,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
           <p>Biblioteca con lector de PDF integrado, inicio de sesión con contraseñas cifradas, mantenimiento de libros, autores, categorías y editoriales, y planes de suscripción.</p>
           <ul class="stack"><li>Node.js</li><li>Express</li><li>Handlebars</li><li>Sequelize</li><li>SQLite</li></ul>
           <details class="aporte"><summary>Mi aporte y detalles técnicos</summary><dl><dt>Problema</dt><dd>Una biblioteca digital donde cada persona acceda según su rol y pueda leer sin salir del navegador.</dd><dt>Técnico</dt><dd>Lector de PDF integrado, contraseñas cifradas, mantenimiento de libros, autores, categorías y editoriales, y planes de suscripción.</dd><dt>Pruébalo</dt><dd>Entra con el usuario de prueba de administrador o de cliente para ver las dos vistas.</dd></dl></details>
-          <div class="links"><a href="https://github.com/20242397/MagicBook_con_login_v3" target="_blank" rel="noopener">Repositorio</a></div></div>
+          <div class="links"><a class="demo" href="https://magicbook.fher.services" target="_blank" rel="noopener noreferrer" aria-label="Probar el demo de MagicBook (se abre en otra pestaña)">Probar demo ↗</a><a href="https://github.com/20242397/MagicBook_con_login_v3" target="_blank" rel="noopener">Repositorio</a></div></div>
       </article>
 
       <article class="pj" data-t="dotnet">
