@@ -57,7 +57,7 @@ nav a{color:var(--ink);padding:6px 0;border-bottom:2px solid transparent}nav a:h
 .hex{position:relative;width:min(100%,430px);aspect-ratio:1/1.08;margin-inline:auto}
 .hex::before,.hex::after{content:"";position:absolute;inset:0;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
 .hex::before{background:var(--g)}
-.hex::after{inset:12px;background:#dfe3e6 url(img/photo.jpg) center 20%/cover}
+.hex::after{inset:12px;background:#fefefe url(img/photo.jpg) center/cover}
 .hex .gap{position:absolute;inset:0;z-index:2;background:var(--bg);clip-path:polygon(0 18%,3% 18%,3% 82%,0 82%)}
 .chip{position:absolute;z-index:3;background:var(--card);border:1px solid var(--line);padding:10px 16px;font-size:.8rem;font-weight:600}
 .chip.a{left:-4%;bottom:14%}.chip.b{right:-2%;top:8%}.chip em{color:var(--g);font-style:normal}
@@ -174,6 +174,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .badge{display:inline-flex;align-items:center;gap:10px;font-size:.85rem;font-weight:500;color:var(--mut);border:1px solid var(--line);padding:6px 14px;margin-bottom:22px}
 .badge::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--g)}
 #fmsg{font-size:.9rem;color:var(--mut);min-height:1.5em;margin:0}#fmsg a{color:var(--g);text-decoration:underline}.btn:disabled{opacity:.6;cursor:wait}
+.about{grid-template-columns:1.15fr .85fr}
+.sub{font-size:1.5rem;margin:80px 0 26px}.sub.first{margin:0 0 20px}
+.about p b{color:var(--ink)}
+.sk-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.sk-row b{width:130px;color:var(--mut);font-size:.82rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.sk-row .c{border:1px solid var(--line);background:var(--card);padding:7px 16px;font-size:.88rem;font-weight:500}
+.more{margin-top:18px}.more a{color:var(--g);font-weight:600;font-size:.92rem;border-bottom:1px solid transparent}.more a:hover{border-color:var(--g)}
+.strong{background:var(--card);padding:26px 24px;border-top:3px solid var(--g)}.strong h3{font-size:1.05rem;margin:10px 0 8px}.strong p{color:var(--mut);font-size:.92rem}
+.lvl{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--g)}
+.give{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.give li{background:var(--card);border-left:3px solid var(--g);padding:18px 22px;color:var(--mut);font-size:.93rem}.give li b{display:block;color:var(--ink);font-size:1rem;margin-bottom:4px}
+.aboutcta{display:flex;gap:14px;flex-wrap:wrap;margin-top:40px}
+@media(max-width:860px){.about{grid-template-columns:1fr}.sk-row b{width:100%}.sub{margin-top:56px}}
 </style>
 </head>
 <body>
@@ -183,7 +196,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     <a href="#inicio" class="logo"><i>FR</i>Fher Reyes</a>
     <nav id="nav" aria-label="Principal">
       <ul>
-        <li><a href="#inicio">Inicio</a></li><li><a href="#sobre-mi">Sobre mí</a></li><li><a href="#servicios">Servicios</a></li>
+        <li><a href="#inicio">Inicio</a></li><li><a href="#sobre-mi">Sobre mí</a></li>
         <li><a href="#proyectos">Proyectos</a></li><li><a href="#habilidades">Habilidades</a></li><li><a href="#terminal">Terminal</a></li><li><a href="#contacto">Contacto</a></li>
       </ul>
     </nav>
@@ -215,31 +228,53 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
 <div class="wrap stats"><div><b class="num" data-n="7">0</b><span>cuatrimestres (el último en curso)</span></div><div><b class="num" data-n="8">0</b><span>proyectos con código en GitHub</span></div><div><b>∞</b><span>tazas de café y contando</span></div></div>
 
-<section class="sec alt" id="sobre-mi">
-  <div class="wrap about">
-    <div class="facts">
-      <div class="fact"><strong>Tecnólogo en Desarrollo de Software</strong><span>ITLA · 08/2024 – en curso · último cuatrimestre</span></div>
-      <div class="fact"><strong>Santo Domingo, RD</strong><span>Español nativo · Inglés B1–B2</span></div>
-      <div class="fact"><strong>Cisco y Talento Digital</strong><span>IT Essentials, soporte de hardware, Full Stack intermedio</span></div>
-    </div>
-    <div>
-      <div class="head" style="margin-bottom:24px"><h2>Sobre mí</h2></div>
-      <p>Me interesa el backend, la programación orientada a objetos y los sistemas que resuelven problemas reales.</p>
-      <p>Mis proyectos de clase los trabajo como si fueran de producción: arquitectura limpia, patrón Repositorio, CQRS, principios SOLID, pruebas con xUnit y control de acceso por roles.</p>
-      <p>Trabajo con ASP.NET Core y también con Node.js y Express. He llevado APIs REST con JWT hasta su despliegue con Docker y Nginx. Busco una pasantía o un puesto junior donde aportar desde el primer día y seguir creciendo.</p>
-    </div>
-  </div>
-</section>
 
-<section class="sec" id="servicios">
+
+<section class="sec" id="sobre-mi">
   <div class="wrap">
-    <div class="head"><h2>Qué puedo construir</h2><p>Lo que he entregado en proyectos completos, de la base de datos a la pantalla.</p></div>
-    <div class="grid3">
-      <article class="svc"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="19" cy="17" r="2"/></svg><h3>APIs REST</h3><p>Endpoints con autenticación JWT, roles y documentación Swagger/OpenAPI en .NET y Express.</p></article>
-      <article class="svc"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="1"/><path d="M8 21h8M12 18v3"/></svg><h3>Aplicaciones web</h3><p>ASP.NET Core MVC y Node con vistas responsivas en Bootstrap, y paneles por rol.</p></article>
-      <article class="svc"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><h3>Bases de datos</h3><p>Modelado con Entity Framework Core sobre SQL Server, además de MongoDB y MySQL.</p></article>
-      <article class="svc"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5M3 17.5l9 5 9-5"/></svg><h3>Arquitectura limpia</h3><p>Capas Onion/Clean, SOLID, Repositorio y CQRS para código fácil de probar y de mantener.</p></article>
+    <div class="head"><h2>Sobre mí</h2><p>Quién soy, qué sé hacer y qué puedo aportar a tu equipo.</p></div>
+
+    <div class="about">
+      <div>
+        <h3 class="sub first">Quién soy</h3>
+        <p>Soy <b>Fher Sebastián Reyes Mirabal</b>, desarrollador backend en formación. Estoy en el 7.º y último cuatrimestre de Desarrollo de Software en el ITLA, en Santo Domingo, y me interesan los sistemas que resuelven problemas reales.</p>
+        <p>Me enfoco en la parte que no se ve de las aplicaciones: las APIs, las reglas de negocio, las bases de datos y la seguridad, con C# y .NET y también con Node.js y Express. Mis proyectos los trabajo como si fueran de producción: arquitectura limpia, patrón Repositorio, CQRS, SOLID y pruebas con xUnit, y he llevado APIs REST hasta su despliegue con Docker y Nginx.</p>
+        <p>No me quedo en ejercicios sueltos. He construido sistemas completos de principio a fin: una aplicación bancaria con cuatro roles, una plataforma de delivery, una biblioteca digital con lector de PDF y un sistema de votación que valida cédulas con OCR.</p>
+        <p>Busco una pasantía o un puesto junior donde aportar desde el primer día y seguir creciendo junto a un equipo.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><strong>Tecnólogo en Desarrollo de Software</strong><span>ITLA · desde 08/2024 · 7.º y último cuatrimestre</span></div>
+        <div class="fact"><strong>Santo Domingo, República Dominicana</strong><span>Español nativo · Inglés intermedio (B1–B2)</span></div>
+        <div class="fact"><strong>Cisco y Talento Digital</strong><span>IT Essentials, soporte de hardware, Full Stack intermedio</span></div>
+        <div class="fact"><strong>Disponible</strong><span>Pasantía o puesto junior de backend</span></div>
+      </div>
     </div>
+
+    <h3 class="sub">Lo que mejor sé hacer</h3>
+    <div class="grid3">
+      <article class="strong"><span class="lvl">Nivel sólido</span><h3>Backend con C# y .NET</h3><p>Aplicaciones ASP.NET Core MVC y APIs con autenticación JWT e Identity desde el backend, y Entity Framework Core sobre SQL Server.</p></article>
+      <article class="strong"><span class="lvl">Nivel sólido</span><h3>Arquitectura limpia</h3><p>Capas Onion/Clean, SOLID, Repositorio y CQRS para código fácil de probar y mantener.</p></article>
+      <article class="strong"><span class="lvl">Nivel sólido</span><h3>Datos y control de versiones</h3><p>Modelado en SQL Server y trabajo diario con Git y GitHub, también en equipo.</p></article>
+      <article class="strong"><span class="lvl">Nivel intermedio</span><h3>Node, despliegue y pruebas</h3><p>APIs en Express con JWT y Swagger, desplegadas con Docker y Nginx, y pruebas con xUnit.</p></article>
+    </div>
+
+    <h3 class="sub">Mis principales habilidades</h3>
+    <div class="sk-row"><b>Backend</b><span class="c">C#</span><span class="c">.NET</span><span class="c">ASP.NET Core</span><span class="c">Node.js</span><span class="c">Express</span><span class="c">JWT</span><span class="c">Swagger</span></div>
+    <div class="sk-row"><b>Datos</b><span class="c">Entity Framework Core</span><span class="c">SQL Server</span><span class="c">MongoDB</span></div>
+    <div class="sk-row"><b>Buenas prácticas</b><span class="c">Arquitectura limpia</span><span class="c">SOLID</span><span class="c">Repositorio</span><span class="c">CQRS</span><span class="c">xUnit</span></div>
+    <div class="sk-row"><b>Herramientas</b><span class="c">Git y GitHub</span><span class="c">Docker</span><span class="c">Nginx</span><span class="c">Bootstrap</span></div>
+    <p class="more"><a href="#habilidades">Ver mi nivel en cada tecnología →</a></p>
+
+    <h3 class="sub">Qué aporto a una empresa</h3>
+    <ul class="give">
+      <li><b>Código que otros pueden mantener</b>Capas claras, SOLID y pruebas: no me quedo en que funcione, cuido que se pueda cambiar sin romperlo.</li>
+      <li><b>Responsabilidad sobre un módulo completo</b>En Artemis Banking Pro desarrollé de punta a punta el módulo de cajero: depósitos, retiros y pagos.</li>
+      <li><b>Seguridad y roles desde el diseño</b>Autenticación con Identity y JWT en .NET, y JWT también en Node, con contraseñas cifradas y vistas distintas según el rol.</li>
+      <li><b>Trabajo en equipo con Git</b>He trabajado proyectos grupales con repositorios y responsabilidades separadas, como AppCenar y ApiCenar.</li>
+      <li><b>Del código al servidor</b>Sé llevar una API hasta producción con Docker y Nginx, no solo escribirla.</li>
+      <li><b>Disciplina y ganas de crecer</b>Responsabilidad, honestidad y superación. Aprendo rápido y pregunto cuando hace falta.</li>
+    </ul>
+    <div class="aboutcta"><a class="btn" href="CV_Fher_Reyes_Mirabal.pdf" download>Descargar CV ↓</a><a class="btn line" href="#contacto">Hablemos</a></div>
   </div>
 </section>
 
